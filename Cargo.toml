@@ -1,6 +1,6 @@
 [package]
 name = "rustaccio"
-version = "0.15.0"
+version = "0.15.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 default-run = "rustaccio"
@@ -19,23 +19,23 @@ otel = [
 
 [dependencies]
 async-trait = "0.1.92"
-aws-config = { version = "1.13.2", optional = true, default-features = false, features = ["credentials-process", "rt-tokio", "sso"] }
-aws-sdk-s3 = { version = "1.159.0", optional = true, default-features = false, features = ["sigv4a", "http-1x", "rt-tokio"] }
+aws-config = { version = "1.13.4", optional = true, default-features = false, features = ["credentials-process", "rt-tokio", "sso"] }
+aws-sdk-s3 = { version = "1.163.0", optional = true, default-features = false, features = ["sigv4a", "http-1x", "rt-tokio"] }
 aws-smithy-http-client = { version = "1.5.3", optional = true, default-features = false, features = ["rustls-ring"] }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "json"] }
 base64 = "0.23.1"
 futures = "0.3.34"
 hex = "0.4.3"
-hyper = { version = "1.12.0", default-features = false, features = ["server", "http1", "http2"] }
+hyper = { version = "1.13.0", default-features = false, features = ["server", "http1", "http2"] }
 hyper-util = { version = "0.1.21", features = ["server-auto", "service", "tokio", "http1", "http2"] }
 rand = "0.10.4"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
 sha1 = "0.11.0"
-redis = { version = "1.8.2", optional = true, default-features = false, features = ["tokio-comp", "script"] }
+redis = { version = "1.8.3", optional = true, default-features = false, features = ["tokio-comp", "script"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["preserve_order"] }
-serde-saphyr = { version = "2.1.1", default-features = false, features = ["deserialize"] }
-sha2 = "0.11.1"
+serde-saphyr = { version = "2.2.0", default-features = false, features = ["deserialize"] }
+sha2 = "0.11.3"
 thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
 tokio-postgres = { version = "0.7.18", optional = true }
@@ -50,7 +50,7 @@ uuid = { version = "1.29.3", features = ["serde", "v4"] }
 opentelemetry = { version = "0.33.1", optional = true }
 opentelemetry-otlp = { version = "0.33.1", optional = true, features = ["http-proto", "reqwest-client"] }
 opentelemetry_sdk = { version = "0.33.1", optional = true, features = ["rt-tokio"] }
-jiff = { version = "1.0.0", default-features = false, features = ["std"] }
+jiff = { version = "1.1.0", default-features = false, features = ["std"] }
 
 [dev-dependencies]
 flate2 = "1.1.11"

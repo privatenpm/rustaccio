@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-02
+
+### Security
+
+- Run on distroless `base-nossl-debian13` instead of `cc-debian13`. The binary links only glibc and `libgcc_s` (TLS is rustls), so the image now carries the toolchain's `libgcc_s` and no OpenSSL, zstd or zlib packages. This removes OpenSSL CVE-2026-107494 and CVE-2026-124709 (no Debian fix yet) and zstd CVE-2026-124851 from the image; Trivy reports no HIGH or CRITICAL findings.
+
+### Changed
+
+- Update dependencies to their latest compatible releases (aws-config 1.13.4, aws-sdk-s3 1.163.0, hyper 1.13.0, jiff 1.1.0, redis 1.8.3, serde-saphyr 2.2.0, sha2 0.11.3) and the Rust builder image to 1.100.1.
+
 ## [0.15.0] - 2026-11-17
 
 ### Security
